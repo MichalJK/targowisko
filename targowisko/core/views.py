@@ -4,7 +4,7 @@ from przedmiot.models import Kategoria, Przedmiot
 
 def index(request):
     przedmioty = Przedmiot.objects.filter(sprzedane=False)
-    kategorie = Kategoria.all()
+    kategorie = Kategoria.objects.all()
     return render(request, 'core/index.html', {
         'kategorie': kategorie,
         'przedmioty': przedmioty,
