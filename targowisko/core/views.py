@@ -1,6 +1,6 @@
-from django.shortcuts import render
-
+from django.shortcuts import redirect, render
 from przedmiot.models import Kategoria, Przedmiot
+from .forms import NowyUzytkownikForm
 
 def index(request):
     przedmioty = Przedmiot.objects.filter(sprzedane=False)
@@ -10,5 +10,18 @@ def index(request):
         'przedmioty': przedmioty,
     })
 
-def contact(request):
-    return render(request, 'core/contact.html')
+def kontakt(request):
+    return render(request, 'core/kontakt.html')
+
+def nowy(request):
+    if request.method == 'POST':
+        form = NowyUzytkownikForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('/login/')
+    else:
+        form = NowyUzytkownikForm()
+    
+    return render(request, 'core/nowy.html', {
+        'form': form
+    })
